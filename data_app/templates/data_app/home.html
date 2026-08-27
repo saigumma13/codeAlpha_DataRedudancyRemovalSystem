@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Redundancy Removal System</title>
+</head>
+
+<body>
+
+    <h1>Data Redundancy Removal System</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Check and Save Data</button>
+    </form>
+
+    {% if message %}
+        <h3>Status: {{ status }}</h3>
+        <p>{{ message }}</p>
+    {% endif %}
+
+    <hr>
+
+    <h2>Verified Unique Data</h2>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>ID</th>
+            <th>Data</th>
+            <th>Status</th>
+            <th>Created At</th>
+        </tr>
+
+        {% for entry in entries %}
+        <tr>
+            <td>{{ entry.id }}</td>
+            <td>{{ entry.content }}</td>
+            <td>{{ entry.status }}</td>
+            <td>{{ entry.created_at }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No data available</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
